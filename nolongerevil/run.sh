@@ -107,6 +107,18 @@ bashio::log.info "  MQTT_PORT: ${MQTT_PORT}"
 bashio::log.info ""
 bashio::log.info "Nest devices will connect to: ${API_ORIGIN}"
 
+# Start packet capture for diagnostics (captures all device API traffic)
+CAPTURE_DIR=/data/captures
+mkdir -p "${CAPTURE_DIR}"
+if apk add --no-cache tcpdump 2>/dev/null; then
+    CAPTURE_FILE="${CAPTURE_DIR}/nest_$(date +%Y%m%d_%H%M%S).pcap"
+    tcpdump -i any -n port ${SERVER_PORT} -w "${CAPTURE_FILE}" &
+    TCPDUMP_PID=$!
+    bashio::log.info "Packet capture started: ${CAPTURE_FILE} (pid ${TCPDUMP_PID})"
+else
+    bashio::log.warning "tcpdump not available — skipping packet capture"
+fi
+
 # Start the Python server (handles everything: API, control, and web UI)
 bashio::log.info "Starting server..."
 exec python3 -m nolongerevil.main

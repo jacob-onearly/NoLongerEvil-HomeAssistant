@@ -1,4 +1,4 @@
 [submodule "nolongerevil/server"]
 	path = nolongerevil/server
-	url = https://github.com/codykociemba/NoLongerEvil-SelfHosted.git
-	branch = main
+	url = https://github.com/jacob-onearly/NoLongerEvil-SelfHosted.git
+	branch = debug/diagnostics
